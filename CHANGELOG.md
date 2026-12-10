@@ -14,6 +14,16 @@ Issue numbers in parentheses point at
 [the tracker](https://github.com/wkusnierczyk/garmin-climber-time/issues), where the reasoning behind
 each change is recorded in full.
 
+## 0.2.2 -- 2026-12-11
+
+The Forerunner 255, which the face listed since 0.2.0 but never ran on.
+
+### Fixed
+
+* On the Forerunner 255 (not the 255 Music) the watch stopped the face as soon as it started: its
+  first update ran more instructions than that watch allows, half of what the others do. It now
+  needs less than half of what it did, on every watch, and looks the same. (#69)
+
 ## 0.2.1 -- 2026-11-18
 
 A fix to the tags under the time.
