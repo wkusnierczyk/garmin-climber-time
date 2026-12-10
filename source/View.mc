@@ -20,7 +20,8 @@ class View extends WatchUi.WatchFace {
     private var _others as Array<OtherHold>?;
     private var _othersDay as Number = -1;
     private var _static as Graphics.BufferedBitmapReference?;
-    private var _staticMin as Number = -1;
+    private var _staticMin as Number = -1;       // the minute in the bitmap
+    private var _drawnMin as Number = -1;        // the minute last drawn, with the bitmap or without
     private var _digitFont as Graphics.FontType?;
     private var _tagFont as Graphics.FontType?;
 
@@ -123,6 +124,12 @@ class View extends WatchUi.WatchFace {
             _othersDay = day;
         }
 
+        // A watch stops an app whose update runs too long, the Forerunner 255 at half the others'
+        // limit (#69). The static layer and the next route are the two big pieces, so one update
+        // never does both: the next route waits for the lower-off, and, when the face starts during
+        // it, for the update after the one that drew the static layer.
+        var fresh = _drawnMin != absMin;
+        _drawnMin = absMin;
         var sb = _static;
         var bmp = sb != null ? sb.get() : null;
         if (bmp != null) {
@@ -138,8 +145,9 @@ class View extends WatchUi.WatchFace {
             Draw.staticLayer(dc, g, r, rc, others, hh, ct.min, df, tf, g.tagSize);
         }
 
-        var rn = nextRoute(absMin, g);
-        var P = Climb.poseAt(r, rn, Now.poseSecond(r, ct.sec));
+        var s = Now.poseSecond(r, ct.sec);
+        var rn = Climb.lowersAt(s) && !fresh ? nextRoute(absMin, g) : null;
+        var P = Climb.poseAt(r, rn, s);
         Draw.dynamicLayer(dc, g, P);
     }
 

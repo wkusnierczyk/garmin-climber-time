@@ -278,23 +278,33 @@ module Draw {
         }
 
         // Other routes, dim (DESIGN.md §5.3).
+        // Up to 33 holds against up to 30: the loop runs most of a thousand times, so it reads the
+        // holds directly and drops most of them on their height alone (#69).
+        var holds = r.holds;
+        var nh = holds.size();
+        var near = r.hs * 1.3;
         for (var i = 0; i < others.size(); i++) {
             var o = others[i];
             if (o.ci == r.colorIdx) {
                 continue;
             }
+            var oh = o.hold;
+            var ox = oh.x;
+            var oy = oh.y;
             var clash = false;
-            for (var k = -4; k <= r.lmax; k++) {
-                var h = r.hold(k);
-                var dx = h.x - o.hold.x;
-                var dy = h.y - o.hold.y;
-                if (dx * dx + dy * dy < r.hs * 1.3 * r.hs * 1.3) {
-                    clash = true;
-                    break;
+            for (var k = 0; k < nh; k++) {
+                var h = holds[k];
+                var dy = h.y - oy;
+                if (dy < near && dy > -near) {
+                    var dx = h.x - ox;
+                    if (dx * dx + dy * dy < near * near) {
+                        clash = true;
+                        break;
+                    }
                 }
             }
             if (!clash) {
-                hold(dc, o.hold, r.hs * o.hold.s, mix(Climb.GYM[o.ci], wc, 0.62));
+                hold(dc, oh, r.hs * oh.s, mix(Climb.GYM[o.ci], wc, 0.62));
             }
         }
 
