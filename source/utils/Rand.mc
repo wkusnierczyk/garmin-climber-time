@@ -37,22 +37,32 @@ module Rand {
 
 }
 
+// mulberry32 in Longs with nothing called: a first update draws hundreds of numbers, and
+// through Rand's helpers they were about half of its cost, too much for the Forerunner 255 (#69).
 class Mulberry {
 
-    private var _a as Number;
+    private var _a as Long;     // the state, the low 32 bits, unsigned
 
     function initialize(seed as Long) {
-        _a = Rand.trunc32(seed);
+        _a = seed & 0xFFFFFFFFl;
     }
 
-    // In [0, 1).
+    // In [0, 1). Every value is kept unsigned, so >> is >>>. One factor of each product is made
+    // signed, which leaves its low 32 bits as they are and keeps the product inside a Long.
     function next() as Float {
-        _a = Rand.trunc32(_a.toLong() + 0x6D2B79F5l);
-        var a = _a;
-        var t = Rand.imul(a ^ Rand.ushr(a, 15), 1 | a);
-        t = Rand.trunc32(t.toLong() + Rand.imul(t ^ Rand.ushr(t, 7), 61 | t).toLong()) ^ t;
-        var u = (t ^ Rand.ushr(t, 14)).toLong() & 0xFFFFFFFFl;
-        var r = (u.toDouble() / 4294967296.0d).toFloat();
+        var a = (_a + 0x6D2B79F5l) & 0xFFFFFFFFl;
+        _a = a;
+        var f = a | 1l;
+        if (f >= 0x80000000l) {
+            f -= 0x100000000l;
+        }
+        var t = ((a ^ (a >> 15)) * f) & 0xFFFFFFFFl;
+        f = t | 61l;
+        if (f >= 0x80000000l) {
+            f -= 0x100000000l;
+        }
+        t = ((t + (t ^ (t >> 7)) * f) & 0xFFFFFFFFl) ^ t;
+        var r = ((t ^ (t >> 14)).toDouble() / 4294967296.0d).toFloat();
         return r < 1.0 ? r : 0.99999994;
     }
 
