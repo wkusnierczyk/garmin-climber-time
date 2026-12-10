@@ -22,7 +22,7 @@ The Forerunner 255, which the face listed since 0.2.0 but never ran on.
 
 * On the Forerunner 255 (not the 255 Music) the watch stopped the face as soon as it started: its
   first update ran more instructions than that watch allows, half of what the others do. It now
-  needs less than half of what it did, on every watch, and looks the same. (#69)
+  needs about half of what it did, on every watch, and looks the same. (#69)
 
 ## 0.2.1 -- 2026-11-18
 
