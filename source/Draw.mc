@@ -278,8 +278,8 @@ module Draw {
         }
 
         // Other routes, dim (DESIGN.md §5.3).
-        // Up to 33 holds against up to 30: the loop runs most of a thousand times, so it reads the
-        // holds directly and drops most of them on their height alone (#69).
+        // Up to 33 holds against up to 24: the loop runs hundreds of times, so it reads the holds
+        // directly and drops most of them on their height alone (#69).
         var holds = r.holds;
         var nh = holds.size();
         var near = r.hs * 1.3;

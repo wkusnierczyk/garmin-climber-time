@@ -37,8 +37,8 @@ module Rand {
 
 }
 
-// mulberry32 in Longs with nothing called: a first update draws some 360 numbers, and through
-// Rand's helpers they took about half of the instructions the Forerunner 255 allows a call (#69).
+// mulberry32 in Longs with nothing called: a first update draws hundreds of numbers, and
+// through Rand's helpers they were about half of its cost, too much for the Forerunner 255 (#69).
 class Mulberry {
 
     private var _a as Long;     // the state, the low 32 bits, unsigned

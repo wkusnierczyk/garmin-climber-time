@@ -125,9 +125,10 @@ class View extends WatchUi.WatchFace {
         }
 
         // A watch stops an app whose update runs too long, the Forerunner 255 at half the others'
-        // limit (#69). The static layer and the next route are the two big pieces, so one update
-        // never does both: the next route waits for the lower-off, and, when the face starts during
-        // it, for the update after the one that drew the static layer.
+        // limit (#69). So the next route is made only for the lower-off, and not in the first update
+        // of a minute, which has the most to do already: a face that starts or wakes during the
+        // lower-off shows the climber waiting for one update. Without the bitmap the static layer
+        // and the next route do share one update, which fits (60 % of the 255's limit at most).
         var fresh = _drawnMin != absMin;
         _drawnMin = absMin;
         var sb = _static;
