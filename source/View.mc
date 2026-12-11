@@ -20,7 +20,8 @@ class View extends WatchUi.WatchFace {
     private var _others as Array<OtherHold>?;
     private var _othersDay as Number = -1;
     private var _static as Graphics.BufferedBitmapReference?;
-    private var _staticMin as Number = -1;
+    private var _staticMin as Number = -1;       // the minute in the bitmap
+    private var _drawnMin as Number = -1;        // the minute last drawn, with the bitmap or without
     private var _digitFont as Graphics.FontType?;
     private var _tagFont as Graphics.FontType?;
 
@@ -123,6 +124,13 @@ class View extends WatchUi.WatchFace {
             _othersDay = day;
         }
 
+        // A watch stops an app whose update runs too long, the Forerunner 255 at half the others'
+        // limit (#69). So the next route is made only for the lower-off, and not in the first update
+        // of a minute, which has the most to do already: a face that starts or wakes during the
+        // lower-off shows the climber waiting for one update. Without the bitmap the static layer
+        // and the next route do share one update, which fits (60 % of the 255's limit at most).
+        var fresh = _drawnMin != absMin;
+        _drawnMin = absMin;
         var sb = _static;
         var bmp = sb != null ? sb.get() : null;
         if (bmp != null) {
@@ -138,8 +146,9 @@ class View extends WatchUi.WatchFace {
             Draw.staticLayer(dc, g, r, rc, others, hh, ct.min, df, tf, g.tagSize);
         }
 
-        var rn = nextRoute(absMin, g);
-        var P = Climb.poseAt(r, rn, Now.poseSecond(r, ct.sec));
+        var s = Now.poseSecond(r, ct.sec);
+        var rn = Climb.lowersAt(s) && !fresh ? nextRoute(absMin, g) : null;
+        var P = Climb.poseAt(r, rn, s);
         Draw.dynamicLayer(dc, g, P);
     }
 

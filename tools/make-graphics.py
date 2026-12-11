@@ -77,7 +77,7 @@ FRAME_SOURCE = "capture/Frame.mc"
 # §6.3), so a fixed one keeps the images from changing with the date they were made on.
 DATE = datetime.date(2026, 11, 16)
 
-# A frozen frame needs no time to settle; this only covers the face appearing.
+# Covers the face appearing, and the second update a frame of the lower-off needs (View.mc).
 SETTLE = 2.0
 
 

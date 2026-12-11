@@ -1,8 +1,8 @@
 # Climber Time. Design
 
-Status: Lite 0.2.1 settled (§14.3; screens down to 260 px, MIP included, §2; the tag letters centred, §3.3, #62)  
-Version: 1.3  
-Date: 2026-11-18  
+Status: Lite 0.2.2 settled (§14.3; screens down to 260 px, MIP included, §2; the tag letters centred, §3.3, #62; inside the Forerunner 255's instruction limit, §15.2, #69)  
+Version: 1.4  
+Date: 2026-12-11  
 Owner: Wacek  
 Platform: Garmin Connect IQ watch face, Monkey C  
 Reference simulator: `climber-time-simulator.html`
@@ -607,6 +607,8 @@ The simulator's always-on burn-in protection selector (row mask, checkerboard, t
 
 - High power (both screen types): full redraw each second is the simple path. Consider caching the static layer in a `BufferedBitmap` if the hold drawing is too slow; check memory on the target devices first (a right-half bitmap at 454 px is large).
 - MIP low power: the whole face once a minute, as awake (§13.2). Partial updates each second are not taken; if they ever are: set the clip to the changed region, redraw the static layer within it (blit from the buffered bitmap, or redraw only holds intersecting the clip), then the climber, and measure the average cost against the partial update budget, especially for lower-off seconds.
+
+- The instruction limit: a watch stops an app whose single update runs more instructions than its limit (`watchdogCount` in the device's `simulator.json`): 120,000 on the Forerunner 255, 240,000 on the other products. So the next minute's route is made only for the lower-off, the one place it is needed, and never in the first update of a minute, which also draws the static layer (#69). If the face starts or wakes during the lower-off, the climber waits where the climb ended for one update.
 
 ### 15.3 Random numbers and integers
 

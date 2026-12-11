@@ -911,11 +911,17 @@ module Climb {
         return pose(r, 0.0, false, -1.0);
     }
 
+    // Whether second s is one of the lower-off's, the only ones the next route is needed for.
+    function lowersAt(s as Number) as Boolean {
+        return s > 59 - LOWER;
+    }
+
     // Every minute is a "line" minute: climb until :56, lowered on the rope over the last 3 s
     // to the next minute's start, the same route's within a grade round (DESIGN.md §10, §11.3).
-    function poseAt(r as Route, rn as Route, s as Number) as Pose {
+    // Without the next route (null) the climber waits where the climb ended.
+    function poseAt(r as Route, rn as Route?, s as Number) as Pose {
         var top = 59 - LOWER;
-        if (s > top) {
+        if (s > top && rn != null) {
             return lowerPose(r, rn, (s - top).toFloat() / (60 - top), r.plan(top).endM);
         }
         return climbPose(r, s.toFloat(), top);

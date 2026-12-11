@@ -217,6 +217,14 @@ class ClimbTest {
                 logger.error("minute " + k + ": the lower-off does not start at :" + (top + 1));
                 return false;
             }
+            // Without the next route he waits where the climb ended (#69).
+            var end = Climb.poseAt(r, rn, top);
+            var wait = Climb.poseAt(r, null, top + 1);
+            if (wait.lowering || !ClimbGolden.near(wait.x(Climb.P_HM), end.x(Climb.P_HM))
+                || !ClimbGolden.near(wait.y(Climb.P_HM), end.y(Climb.P_HM))) {
+                logger.error("minute " + k + ": without the next route the climber does not wait at the climb's end");
+                return false;
+            }
         }
         return true;
     }
