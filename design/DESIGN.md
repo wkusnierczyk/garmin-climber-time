@@ -2,7 +2,7 @@
 
 Status: Lite 0.2.2 settled (§14.3; screens down to 260 px, MIP included, §2; the tag letters centred, §3.3, #62; inside the Forerunner 255's instruction limit, §15.2, #69)  
 Version: 1.4  
-Date: 2026-11-18  
+Date: 2026-12-11  
 Owner: Wacek  
 Platform: Garmin Connect IQ watch face, Monkey C  
 Reference simulator: `climber-time-simulator.html`
