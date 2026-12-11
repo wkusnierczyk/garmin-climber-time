@@ -1,0 +1,3 @@
+Climber Time now works on the Forerunner 255.
+In 0.2.1, it stopped as soon as it started because of exceeding a limit on resources.
+In 0.2.2, Climber Time does less work on every other watch as well.
